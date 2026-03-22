@@ -18,7 +18,9 @@ namespace CKHud.HarmonyPatches {
         [HarmonyPatch(typeof(ClientSystem), "DealDamageToEntity")]
         [HarmonyPostfix]
         public static void DealDamageToEntity(int damageAfterReduction) {
-            damageInstances.Add((Time.time, damageAfterReduction));
+            if (damageAfterReduction > 0) {
+                damageInstances.Add((Time.time, damageAfterReduction));
+            }
         }
         
         [HarmonyPatch(typeof(ClientSystem), "OnUpdate")]

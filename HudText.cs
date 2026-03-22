@@ -17,7 +17,7 @@ namespace CKHud {
 				return;
 			}
             
-			transform.localScale = Manager.ui.isAnyInventoryShowing || HudManager.instance.mapUI.isShowingBigMap || !ConfigManager.instance.hudEnabled.GetValue() ? Vector3.zero : Manager.ui.CalcGameplayUITargetScaleMultiplier();
+			transform.localScale = Manager.ui.isAnyInventoryShowing || HudManager.instance.mapUI.IsShowingBigMap || !ConfigManager.instance.hudEnabled.GetValue() ? Vector3.zero : Manager.ui.CalcGameplayUITargetScaleMultiplier();
 
 			if (text.transform.localScale != Vector3.zero) {
 				bool shouldRerender = hudRow.GetString(out string newText);

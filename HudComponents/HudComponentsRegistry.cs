@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using CKHud.Common;
-using CoreLib.Util.Extensions;
 using PugMod;
 
 namespace CKHud.HudComponents {

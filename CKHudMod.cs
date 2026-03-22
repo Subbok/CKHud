@@ -3,7 +3,7 @@ using CKHud.Common.Config;
 using CKHud.Config;
 using CKHud.HudComponents;
 using CoreLib;
-using CoreLib.RewiredExtension;
+using CoreLib.Submodule.ControlMapping;
 using PugMod;
 using Rewired;
 using UnityEngine;
@@ -11,7 +11,7 @@ using Logger = CoreLib.Util.Logger;
 
 namespace CKHud {
 	public class CKHudMod : IMod {
-		public static string MOD_VERSION = "1.2.4";
+		public static string MOD_VERSION = "2.0.0";
 		public static string MOD_NAME = "CK Hud";
 		public static string MOD_ID = "CKHUD";
 
@@ -34,12 +34,12 @@ namespace CKHud {
 				CKHudMod.logger.LogError("Could not find mod info.");
 			}
 			
-			CoreLibMod.LoadModules(typeof(RewiredExtensionModule));
+			CoreLibMod.LoadSubmodule(typeof(ControlMappingModule));
 
-			RewiredExtensionModule.rewiredStart += () => {
+			ControlMappingModule.rewiredStart += () => {
 				rewiredPlayer = ReInput.players.GetPlayer(0);
 			};
-			RewiredExtensionModule.AddKeybind(KEYBIND_TOGGLE_HUD, $"{MOD_NAME}: Toggle HUD", KeyboardKeyCode.F1);
+			ControlMappingModule.AddKeyboardBind(KEYBIND_TOGGLE_HUD, KeyboardKeyCode.F1);
 		}
 
 		public void Init() {

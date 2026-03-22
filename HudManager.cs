@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using CKHud.Common;
 using CKHud.Common.Config;
 using CKHud.Config;
-using CoreLib.Util.Extensions;
 
 namespace CKHud {
 	public class HudManager : MonoBehaviour {
