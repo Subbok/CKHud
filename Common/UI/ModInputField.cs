@@ -3,12 +3,12 @@ using UnityEngine;
 namespace CKHud.Common.UI {
     /// <summary>
     /// An extension of the RadicalMenuOptionTextInput class from the base game.
+    /// Note: textString field access removed for CK 1.2 compatibility (field is no longer public).
+    /// Text change detection is disabled until a proper API replacement is found.
     /// </summary>
     public class ModInputField : RadicalMenuOptionTextInput {
         public Vector3 textBoxSize = Vector3.one;
 
-        protected string oldText = "";
-        
         /// <summary>
         /// The overridden Awake method.
         /// </summary>
@@ -35,8 +35,6 @@ namespace CKHud.Common.UI {
             
             clickCollider.center = new Vector3(xOffset, yOffset, 0.0f);
             clickCollider.size = textBoxSize;
-
-            oldText = pugText.textString;
         }
 
         /// <summary>
@@ -44,12 +42,6 @@ namespace CKHud.Common.UI {
         /// </summary>
         protected override void Update() {
             base.Update();
-
-            if (oldText != pugText.textString) {
-                OnTextChange(oldText, ref pugText.textString);
-                pugText.Render(true);
-                oldText = pugText.textString;
-            }
         }
 
         /// <summary>

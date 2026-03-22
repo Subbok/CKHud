@@ -4,7 +4,6 @@ using CKHud.HarmonyPatches;
 
 namespace CKHud.HudComponents {
     public class MaxDPSHudComponent : HudComponent {
-	    private static readonly float DEFAULT_REFRESH_RATE = 0.25f;
 
 	    public static ConfigFloat refreshRate = null;
 	    

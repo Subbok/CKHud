@@ -2,36 +2,33 @@ using UnityEngine;
 
 namespace CKHud.HudComponents {
     public class HudComponent {
-	    public string cachedString = "";
-	    public float lastUpdateTime = float.MinValue;
+        public string cachedString = "";
+        public float lastUpdateTime = float.MinValue;
 
-	    public virtual void InitConfigs() {
-		    
-	    }
-	    
+        public virtual void InitConfigs() {
+        }
+
         public bool GetString(out string output) {
-	        if (ShouldRegenerateString()) {
-		        cachedString = CreateString();
-		        output = cachedString;
-		        
-		        lastUpdateTime = Time.time;
-		        return true;
-	        }
-
-	        output = cachedString;
-	        return false;
+            if (ShouldRegenerateString()) {
+                cachedString = CreateString();
+                output = cachedString;
+                lastUpdateTime = Time.time;
+                return true;
+            }
+            output = cachedString;
+            return false;
         }
 
         public virtual bool ShouldRegenerateString() {
-	        return true;
+            return true;
         }
 
         public virtual string CreateString() {
-	        return "";
+            return "";
         }
 
         protected float TimeSinceLastUpdate() {
-	        return Time.time - lastUpdateTime;
+            return Time.time - lastUpdateTime;
         }
     }
 }

@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace CKHud.HudComponents {
     public class FPSHudComponent : HudComponent {
-	    private static readonly float DEFAULT_REFRESH_RATE = 1.0f;
 
 	    public static ConfigFloat refreshRate = null;
 	    

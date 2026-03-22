@@ -40,6 +40,7 @@ namespace CKHud {
 				rewiredPlayer = ReInput.players.GetPlayer(0);
 			};
 			ControlMappingModule.AddKeyboardBind(KEYBIND_TOGGLE_HUD, KeyboardKeyCode.F1);
+
 		}
 
 		public void Init() {
